@@ -7,4 +7,4 @@ Pour les programmes : `donnees/api.json` (le sommaire), `donnees/themes-par-jour
 lisibles sans compte ni clé. Réutilisation libre en citant « Ce que disent les chaînes, Mani & Cie ».
 
 Mani & Cie, entreprise individuelle, Le Bélieu (Doubs), SIRET 444 944 896 00026 ; indépendante de tout parti.
-Tout ici est écrit par un programme : ne rien modifier à la main. Construction `439fb67489e3`, le 05/12/2026.
+Tout ici est écrit par un programme : ne rien modifier à la main. Construction `56e376451294`, le 05/12/2026.

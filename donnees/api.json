@@ -3,7 +3,7 @@
  "editeur": "Mani & Cie",
  "siret": "44494489600026",
  "licence": "réutilisation libre en citant « Ce que disent les chaînes, Mani & Cie »",
- "mis_a_jour": "2026-12-05T15:24",
+ "mis_a_jour": "2026-12-05T15:56",
  "jours": [
   "2026-12-01",
   "2026-12-04"
@@ -25,6 +25,18 @@
    "forme": "JSON",
    "octets": 264867,
    "contenu": "jours, chaînes, totaux, et pour chaque mot plein ses comptes par chaîne et par jour"
+  },
+  {
+   "chemin": "donnees/x-themes-par-jour.csv",
+   "forme": "CSV, séparateur ;",
+   "octets": 1536,
+   "contenu": "les fils X officiels (CNews, franceinfo) : une ligne par jour et par compte, posts, mots écrits, occurrences de chaque thème (mêmes motifs que la télé), et pour 10 000 mots"
+  },
+  {
+   "chemin": "donnees/x-mots.json",
+   "forme": "JSON",
+   "octets": 46319,
+   "contenu": "les fils X : pour chaque compte, chaque mot plein écrit et son nombre (mêmes mots-outils que la télé)"
   }
  ],
  "methode": "transcription automatique (faster-whisper), mots d'au moins trois lettres hors mots-outils, sans lemmatisation ; les noms propres se dispersent entre plusieurs orthographes"

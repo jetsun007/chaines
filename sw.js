@@ -1,14 +1,7 @@
-// Ce que disent les chaînes : le réseau d'abord, le cache hors ligne. Version 8e55972a0357.
-var CACHE = "chaines-8e55972a0357";
-var FICHIERS = ["./", "index.html", "icone.svg", "manifest.webmanifest", "donnees/themes-par-jour.csv", "donnees/mots.json", "donnees/api.json", "donnees/x-themes-par-jour.csv", "donnees/x-mots.json", "donnees/ton-par-jour.csv", "donnees/ton.json", "donnees/temps-de-parole.csv", "donnees/polony-antenne.csv"];
-self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS); }).then(function () { return self.skipWaiting(); }));
-});
-self.addEventListener("activate", function (e) {
-  e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); }));
-});
-self.addEventListener("fetch", function (e) {
-  e.respondWith(fetch(e.request).then(function (r) {
-    var copie = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copie); }); return r;
-  }).catch(function () { return caches.match(e.request); }));
-});
+// Version 94d06fe32cd2 — le renvoi vers https://jetsun007.com/chaines/ : l'ancien service worker se retire et rend la main au réseau.
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  for (const k of await caches.keys()) await caches.delete(k);
+  await self.registration.unregister();
+  for (const c of await self.clients.matchAll({type: 'window'})) c.navigate(c.url);
+})()));

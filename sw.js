@@ -1,6 +1,6 @@
-// Ce que disent les chaînes : le réseau d'abord, le cache hors ligne. Version 11cc8b7716bd.
-var CACHE = "chaines-11cc8b7716bd";
-var FICHIERS = ["./", "index.html", "icone.svg", "manifest.webmanifest", "donnees/themes-par-jour.csv", "donnees/mots.json", "donnees/api.json", "donnees/x-themes-par-jour.csv", "donnees/x-mots.json", "donnees/ton-par-jour.csv", "donnees/ton.json"];
+// Ce que disent les chaînes : le réseau d'abord, le cache hors ligne. Version 017584bc5cc4.
+var CACHE = "chaines-017584bc5cc4";
+var FICHIERS = ["./", "index.html", "icone.svg", "manifest.webmanifest", "donnees/themes-par-jour.csv", "donnees/mots.json", "donnees/api.json", "donnees/x-themes-par-jour.csv", "donnees/x-mots.json", "donnees/ton-par-jour.csv", "donnees/ton.json", "donnees/temps-de-parole.csv", "donnees/polony-antenne.csv"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FICHIERS); }).then(function () { return self.skipWaiting(); }));
 });
